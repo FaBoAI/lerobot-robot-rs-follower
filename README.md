@@ -19,6 +19,18 @@ pip install python-can PyYAML   # 未導入の場合
 - LeRobot 0.6.x は Python >= 3.12 が必要。
 - インストール後は `--robot.type=rs_follower` がそのまま使える(自動発見)。
 
+
+can0をupにします。
+
+```bash
+sudo ip link set can0 down
+sudo ip link set can0 type can bitrate 1000000 restart-ms 100
+sudo ip link set can0 txqueuelen 1000
+sudo ip link set can0 up
+```
+
+Otter_leaderをAGX Jetson AGX Thorに接続(/dev/ttyUSB0で認識)してください。
+
 ```bash
 lerobot-teleoperate \
     --robot.type=rs_follower \
